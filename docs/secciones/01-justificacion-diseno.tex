@@ -1,13 +1,12 @@
 % Responsable: Zambrano (Luis Mario).
-% Justificar las decisiones de diseño: nombres de recursos, códigos de estado y formato de errores.
-% Usar tercera persona ("el equipo definió...", "se eligió...").
+
 \section{Justificación de las decisiones de diseño}
 
 \subsection{Nombres de los recursos}
-\pendiente{explicar por qué se usan sustantivos en plural, el versionado /api/v1 y la paginación}
+Se utilizaron sustantivos en plural, como solicitudes y sesiones, para representar los recursos del microservicio Refuerzos. Las operaciones se diferencian mediante los métodos HTTP GET, POST, PATCH y PUT. Se incorporó el versionado \texttt{/api/v1} para facilitar futuras modificaciones del contrato y la paginación en los listados para limitar la cantidad de registros por respuesta.
 
 \subsection{Códigos de estado}
-\pendiente{explicar cuándo se responde 200, 201, 400, 401, 404 y 500}
+Se definieron los códigos HTTP 200 para consultas y actualizaciones exitosas, 201 para la creación de recursos, 400 para solicitudes inválidas, 401 para credenciales ausentes o inválidas, 404 para recursos no encontrados y 500 para errores internos del servidor.
 
 \subsection{Formato de los errores}
-\pendiente{describir el esquema único Error y por qué es el mismo en todos los endpoints}
+Se estableció un esquema común denominado \texttt{Error}, reutilizado mediante referencias \texttt{\$ref}. Esto permite mantener respuestas consistentes en todos los endpoints y facilita el tratamiento de errores por parte de las aplicaciones consumidoras del API.
