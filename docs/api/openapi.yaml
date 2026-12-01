@@ -1,0 +1,163 @@
+# =====================================================================
+# FORM-TL-03 — Contrato OpenAPI del microservicio Refuerzos (SGRA)
+#
+# REGLAS DEL EQUIPO PARA NO PISARSE:
+#   1. Antes de editar:  git pull
+#   2. Escribe SOLO dentro de tu bloque (entre INICIO y FIN con tu nombre).
+#   3. No borres ni muevas las líneas de INICIO / FIN.
+#   4. Respeta la indentación: 2 espacios, NUNCA tabulaciones.
+#   5. Antes de subir, pega el archivo en https://editor.swagger.io
+#      y revisa que no haya errores.
+#   6. git add docs/api/openapi.yaml -> git commit -> git push
+#      (si el push falla: git pull, y luego git push otra vez)
+#
+# Las líneas marcadas con "TODO" son marcadores: reemplázalas por el
+# contenido real de tu parte.
+# =====================================================================
+
+openapi: 3.0.3
+
+# >>>>>>>>>> INICIO BLOQUE JOSEPH — info y servidores >>>>>>>>>>
+info:
+  title: TODO título del API
+  version: 1.0.0
+  description: TODO descripción del API del microservicio Refuerzos del SGRA
+servers:
+  - url: http://localhost:8080
+    description: TODO servidor local de desarrollo
+# <<<<<<<<<< FIN BLOQUE JOSEPH — info y servidores <<<<<<<<<<
+
+# >>>>>>>>>> INICIO BLOQUE JOSEPH — seguridad global >>>>>>>>>>
+security: []
+# <<<<<<<<<< FIN BLOQUE JOSEPH — seguridad global <<<<<<<<<<
+
+tags:
+  - name: Solicitudes
+    description: Solicitudes de refuerzo académico
+  - name: Sesiones
+    description: Sesiones de refuerzo y asistencia
+
+paths:
+
+  # >>>>>>>>>> INICIO BLOQUE ROGER — /api/v1/solicitudes >>>>>>>>>>
+  # Operaciones: GET (listado paginado) y POST (crear, responde 201)
+  /api/v1/solicitudes:
+    get:
+      tags: [Solicitudes]
+      summary: TODO listar solicitudes (paginado)
+      responses:
+        '200':
+          description: TODO
+    post:
+      tags: [Solicitudes]
+      summary: TODO registrar una solicitud
+      responses:
+        '201':
+          description: TODO
+  # <<<<<<<<<< FIN BLOQUE ROGER — /api/v1/solicitudes <<<<<<<<<<
+
+  # >>>>>>>>>> INICIO BLOQUE JOSEPH — /api/v1/solicitudes/{id} >>>>>>>>>>
+  # Operaciones: GET (consultar por id) y PATCH (evaluar o cancelar)
+  /api/v1/solicitudes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: TODO
+        schema:
+          type: integer
+    get:
+      tags: [Solicitudes]
+      summary: TODO consultar una solicitud por su id
+      responses:
+        '200':
+          description: TODO
+    patch:
+      tags: [Solicitudes]
+      summary: TODO evaluar o cancelar una solicitud
+      responses:
+        '200':
+          description: TODO
+  # <<<<<<<<<< FIN BLOQUE JOSEPH — /api/v1/solicitudes/{id} <<<<<<<<<<
+
+  # >>>>>>>>>> INICIO BLOQUE LUIS MARIO — /api/v1/sesiones >>>>>>>>>>
+  # Operaciones: POST (programar sesión, responde 201)
+  /api/v1/sesiones:
+    post:
+      tags: [Sesiones]
+      summary: TODO programar una sesión de refuerzo
+      responses:
+        '201':
+          description: TODO
+  # <<<<<<<<<< FIN BLOQUE LUIS MARIO — /api/v1/sesiones <<<<<<<<<<
+
+  # >>>>>>>>>> INICIO BLOQUE LUIS MARIO — /api/v1/sesiones/{id}/asistencia >>>>>>>>>>
+  # Operaciones: PUT (registrar la asistencia de una sesión)
+  /api/v1/sesiones/{id}/asistencia:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: TODO
+        schema:
+          type: integer
+    put:
+      tags: [Sesiones]
+      summary: TODO registrar la asistencia de una sesión
+      responses:
+        '200':
+          description: TODO
+  # <<<<<<<<<< FIN BLOQUE LUIS MARIO — /api/v1/sesiones/{id}/asistencia <<<<<<<<<<
+
+components:
+
+  # >>>>>>>>>> INICIO BLOQUE JOSEPH — securitySchemes (Bearer JWT) >>>>>>>>>>
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: TODO
+  # <<<<<<<<<< FIN BLOQUE JOSEPH — securitySchemes (Bearer JWT) <<<<<<<<<<
+
+  # >>>>>>>>>> INICIO BLOQUE JOSEPH — parámetros comunes (paginación, id) >>>>>>>>>>
+  parameters:
+    TODO_Parametro:
+      name: todo
+      in: query
+      required: false
+      schema:
+        type: string
+  # <<<<<<<<<< FIN BLOQUE JOSEPH — parámetros comunes (paginación, id) <<<<<<<<<<
+
+  # >>>>>>>>>> INICIO BLOQUE JOSEPH — respuestas de error comunes (400, 401, 404, 500) >>>>>>>>>>
+  responses:
+    TODO_Respuesta:
+      description: TODO
+  # <<<<<<<<<< FIN BLOQUE JOSEPH — respuestas de error comunes (400, 401, 404, 500) <<<<<<<<<<
+
+  schemas:
+
+    # >>>>>>>>>> INICIO BLOQUE JOSEPH — esquemas Error y Paginacion >>>>>>>>>>
+    Error:
+      type: object
+      description: TODO formato único de error para todos los endpoints
+    Paginacion:
+      type: object
+      description: TODO metadatos de paginación
+    # <<<<<<<<<< FIN BLOQUE JOSEPH — esquemas Error y Paginacion <<<<<<<<<<
+
+    # >>>>>>>>>> INICIO BLOQUE ROGER — esquemas de Solicitud >>>>>>>>>>
+    Solicitud:
+      type: object
+      description: TODO solicitud de refuerzo
+    # <<<<<<<<<< FIN BLOQUE ROGER — esquemas de Solicitud <<<<<<<<<<
+
+    # >>>>>>>>>> INICIO BLOQUE LUIS MARIO — esquemas de Sesion y Asistencia >>>>>>>>>>
+    Sesion:
+      type: object
+      description: TODO sesión de refuerzo
+    Asistencia:
+      type: object
+      description: TODO registro de asistencia
+    # <<<<<<<<<< FIN BLOQUE LUIS MARIO — esquemas de Sesion y Asistencia <<<<<<<<<<
