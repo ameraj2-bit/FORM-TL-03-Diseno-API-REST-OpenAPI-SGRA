@@ -17,3 +17,6 @@ Contrato OpenAPI y colección de Postman del microservicio **Refuerzos** del Sis
 
 ## Cómo ver el contrato
 Abrir https://editor.swagger.io y pegar el contenido de `docs/api/openapi.yaml`.
+
+## Retroalimentación
+La solicitud de retroalimentación del contrato está en el issue [#1](https://github.com/ameraj2-bit/FORM-TL-03-Diseno-API-REST-OpenAPI-SGRA/issues/1).
