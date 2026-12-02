@@ -1,0 +1,1511 @@
+{
+  "info": {
+    "_postman_id": "710e2f7a-17e1-44aa-906f-31f39494f3d5",
+    "name": "SGRA - Refuerzos",
+    "description": "Colección del microservicio Refuerzos del SGRA (FORM-TL-03). Requiere el entorno \"SGRA Local\" con las variables baseUrl y token. Los ejemplos coinciden con docs/api/openapi.yaml.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51544858",
+    "_collection_link": "https://go.postman.co/collection/51544858-710e2f7a-17e1-44aa-906f-31f39494f3d5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Solicitudes",
+      "item": [
+        {
+          "name": "Listar solicitudes visibles con paginación",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&asignaturaId=301",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Número de página, comenzando en cero."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "Cantidad de elementos por página."
+                },
+                {
+                  "key": "asignaturaId",
+                  "value": "301",
+                  "description": "Filtra por una asignatura existente y accesible."
+                }
+              ]
+            },
+            "description": "Consulta el estado de las solicitudes según el acceso del JWT: participación como estudiante o asignación como docente. Se ordenan por id descendente. Sin coincidencias o fuera del rango de páginas se devuelve 200 con items vacío, no 404."
+          },
+          "response": [
+            {
+              "name": "200 - Página de solicitudes visibles",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&asignaturaId=301",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "description": "Número de página, comenzando en cero."
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Cantidad de elementos por página."
+                    },
+                    {
+                      "key": "asignaturaId",
+                      "value": "301",
+                      "description": "Filtra por una asignatura existente y accesible."
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 25,\n      \"solicitanteId\": 1001,\n      \"asignaturaId\": 301,\n      \"periodoId\": 202602,\n      \"docenteId\": 87,\n      \"tema\": \"Comunicación síncrona entre microservicios\",\n      \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n      \"participantes\": [\n        1001,\n        1002\n      ],\n      \"estado\": \"PENDIENTE\",\n      \"fechaCreacion\": \"2026-12-01T20:00:00Z\"\n    }\n  ],\n  \"paginacion\": {\n    \"page\": 0,\n    \"size\": 20,\n    \"totalElements\": 1,\n    \"totalPages\": 1\n  }\n}"
+            },
+            {
+              "name": "400 - Bad Request",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&asignaturaId=301",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "description": "Número de página, comenzando en cero."
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Cantidad de elementos por página."
+                    },
+                    {
+                      "key": "asignaturaId",
+                      "value": "301",
+                      "description": "Filtra por una asignatura existente y accesible."
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Los datos enviados no son válidos.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "401 - Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&asignaturaId=301",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "description": "Número de página, comenzando en cero."
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Cantidad de elementos por página."
+                    },
+                    {
+                      "key": "asignaturaId",
+                      "value": "301",
+                      "description": "Filtra por una asignatura existente y accesible."
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"message\": \"Se requiere un token JWT válido.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "404 - Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&asignaturaId=301",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "description": "Número de página, comenzando en cero."
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Cantidad de elementos por página."
+                    },
+                    {
+                      "key": "asignaturaId",
+                      "value": "301",
+                      "description": "Filtra por una asignatura existente y accesible."
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T20:00:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"No se encontró la asignatura indicada.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "500 - Internal Server Error",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&asignaturaId=301",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "description": "Número de página, comenzando en cero."
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Cantidad de elementos por página."
+                    },
+                    {
+                      "key": "asignaturaId",
+                      "value": "301",
+                      "description": "Filtra por una asignatura existente y accesible."
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 500,\n  \"error\": \"Internal Server Error\",\n  \"message\": \"Ocurrió un error interno.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Registrar una solicitud individual o grupal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes"
+              ]
+            },
+            "description": "Atiende RF01. Requiere identidad de estudiante verificada mediante JWT. Se valida la matrícula vigente de los participantes y la relación del docente con la asignatura y período antes de persistir. El solicitante debe estar incluido en participantes. El estado inicial es PENDIENTE. Una matrícula no vigente o una regla de negocio incumplida produce 400; una referencia inexistente, 404. La creación exitosa devuelve 201, no 200."
+          },
+          "response": [
+            {
+              "name": "201 - Solicitud registrada en estado PENDIENTE",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 25,\n  \"solicitanteId\": 1001,\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ],\n  \"estado\": \"PENDIENTE\",\n  \"fechaCreacion\": \"2026-12-01T20:00:00Z\"\n}"
+            },
+            {
+              "name": "400 - Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Los datos enviados no son válidos.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "401 - Unauthorized",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"message\": \"Se requiere un token JWT válido.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "404 - Not Found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"No se encontró el recurso solicitado.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "500 - Internal Server Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 500,\n  \"error\": \"Internal Server Error\",\n  \"message\": \"Ocurrió un error interno.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Consultar una solicitud por su identificador",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/solicitudes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "42",
+                  "description": "Identificador único de la solicitud de refuerzo."
+                }
+              ]
+            },
+            "description": "Consultar una solicitud por su identificador"
+          },
+          "response": [
+            {
+              "name": "200 - Solicitud encontrada",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 25,\n  \"solicitanteId\": 1001,\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ],\n  \"estado\": \"PENDIENTE\",\n  \"fechaCreacion\": \"2026-12-01T20:00:00Z\"\n}"
+            },
+            {
+              "name": "400 - Bad Request",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Los datos enviados no son válidos.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "401 - Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"message\": \"Se requiere un token JWT válido.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "404 - Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"No se encontró el recurso solicitado.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "500 - Internal Server Error",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 500,\n  \"error\": \"Internal Server Error\",\n  \"message\": \"Ocurrió un error interno.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Evaluar o cancelar una solicitud",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"OBSERVADA\",\n  \"comentario\": \"Falta adjuntar la planificación de las sesiones.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/solicitudes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "solicitudes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "42",
+                  "description": "Identificador único de la solicitud de refuerzo."
+                }
+              ]
+            },
+            "description": "Cambia el estado de la solicitud y registra el comentario de la autoridad."
+          },
+          "response": [
+            {
+              "name": "200 - Solicitud actualizada correctamente",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"OBSERVADA\",\n  \"comentario\": \"Falta adjuntar la planificación de las sesiones.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 25,\n  \"solicitanteId\": 1001,\n  \"asignaturaId\": 301,\n  \"periodoId\": 202602,\n  \"docenteId\": 87,\n  \"tema\": \"Comunicación síncrona entre microservicios\",\n  \"motivo\": \"Se requiere reforzar el manejo de errores en llamadas REST.\",\n  \"participantes\": [\n    1001,\n    1002\n  ],\n  \"estado\": \"PENDIENTE\",\n  \"fechaCreacion\": \"2026-12-01T20:00:00Z\"\n}"
+            },
+            {
+              "name": "400 - Bad Request",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"OBSERVADA\",\n  \"comentario\": \"Falta adjuntar la planificación de las sesiones.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Los datos enviados no son válidos.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "401 - Unauthorized",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"OBSERVADA\",\n  \"comentario\": \"Falta adjuntar la planificación de las sesiones.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"message\": \"Se requiere un token JWT válido.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "404 - Not Found",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"OBSERVADA\",\n  \"comentario\": \"Falta adjuntar la planificación de las sesiones.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"No se encontró el recurso solicitado.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "500 - Internal Server Error",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"OBSERVADA\",\n  \"comentario\": \"Falta adjuntar la planificación de las sesiones.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/solicitudes/42",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitudes",
+                    "42"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 500,\n  \"error\": \"Internal Server Error\",\n  \"message\": \"Ocurrió un error interno.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sesiones",
+      "item": [
+        {
+          "name": "Programar una sesión de refuerzo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"10:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"Presencial\",\n  \"tipoEspacio\": \"Laboratorio\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sesiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sesiones"
+              ]
+            },
+            "description": "Permite al docente programar una sesión vinculada a una solicitud pendiente asignada a él. Valida la disponibilidad horaria y evita solapamientos con otras sesiones activas. Si la modalidad es presencial, se solicita una reserva de espacio y la sesión queda En espera de espacio. Si es virtual, no requiere una reserva física. Atiende el requisito funcional RF07."
+          },
+          "response": [
+            {
+              "name": "201 - Sesión programada correctamente",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"10:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"Presencial\",\n  \"tipoEspacio\": \"Laboratorio\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 101,\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"10:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"Presencial\",\n  \"tipoEspacio\": \"Laboratorio\",\n  \"estado\": \"En espera de espacio\"\n}"
+            },
+            {
+              "name": "400 - Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"10:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"Presencial\",\n  \"tipoEspacio\": \"Laboratorio\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Los datos enviados no son válidos.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "401 - Unauthorized",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"10:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"Presencial\",\n  \"tipoEspacio\": \"Laboratorio\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"message\": \"Se requiere un token JWT válido.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "404 - Not Found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"10:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"Presencial\",\n  \"tipoEspacio\": \"Laboratorio\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"No se encontró el recurso solicitado.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "500 - Internal Server Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"10:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"Presencial\",\n  \"tipoEspacio\": \"Laboratorio\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 500,\n  \"error\": \"Internal Server Error\",\n  \"message\": \"Ocurrió un error interno.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Registrar la asistencia de una sesión",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"estudianteId\": 1001,\n    \"estado\": \"Presente\"\n  },\n  {\n    \"estudianteId\": 1002,\n    \"estado\": \"Ausente\"\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sesiones/:id/asistencia",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sesiones",
+                ":id",
+                "asistencia"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "101",
+                  "description": "Identificador de la sesión de refuerzo."
+                }
+              ]
+            },
+            "description": "Permite al docente asignado registrar la asistencia de los estudiantes vinculados a una sesión en estado Aceptada o Reprogramada. Cada estudiante se marca como Presente o Ausente, sin identificadores duplicados. En sesiones reprogramadas solo se registra la asistencia de quienes aceptaron el horario vigente. La operación sustituye el registro de asistencia y no cambia el estado de la sesión a Realizada. Atiende el requisito funcional RF09."
+          },
+          "response": [
+            {
+              "name": "200 - Asistencia registrada correctamente",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n  {\n    \"estudianteId\": 1001,\n    \"estado\": \"Presente\"\n  },\n  {\n    \"estudianteId\": 1002,\n    \"estado\": \"Ausente\"\n  }\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones/101/asistencia",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones",
+                    "101",
+                    "asistencia"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"estudianteId\": 1001,\n    \"estado\": \"Presente\"\n  },\n  {\n    \"estudianteId\": 1002,\n    \"estado\": \"Ausente\"\n  }\n]"
+            },
+            {
+              "name": "400 - Bad Request",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n  {\n    \"estudianteId\": 1001,\n    \"estado\": \"Presente\"\n  },\n  {\n    \"estudianteId\": 1002,\n    \"estado\": \"Ausente\"\n  }\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones/101/asistencia",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones",
+                    "101",
+                    "asistencia"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Los datos enviados no son válidos.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "401 - Unauthorized",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n  {\n    \"estudianteId\": 1001,\n    \"estado\": \"Presente\"\n  },\n  {\n    \"estudianteId\": 1002,\n    \"estado\": \"Ausente\"\n  }\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones/101/asistencia",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones",
+                    "101",
+                    "asistencia"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"message\": \"Se requiere un token JWT válido.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "404 - Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n  {\n    \"estudianteId\": 1001,\n    \"estado\": \"Presente\"\n  },\n  {\n    \"estudianteId\": 1002,\n    \"estado\": \"Ausente\"\n  }\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones/101/asistencia",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones",
+                    "101",
+                    "asistencia"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"No se encontró el recurso solicitado.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            },
+            {
+              "name": "500 - Internal Server Error",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n  {\n    \"estudianteId\": 1001,\n    \"estado\": \"Presente\"\n  },\n  {\n    \"estudianteId\": 1002,\n    \"estado\": \"Ausente\"\n  }\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sesiones/101/asistencia",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesiones",
+                    "101",
+                    "asistencia"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-01T10:30:00Z\",\n  \"status\": 500,\n  \"error\": \"Internal Server Error\",\n  \"message\": \"Ocurrió un error interno.\",\n  \"path\": \"/api/v1/solicitudes\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
