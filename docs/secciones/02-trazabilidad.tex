@@ -1,6 +1,9 @@
 % Responsable: Mera. Tabla endpoint -> requisito funcional del SGRA.
-% Verificar los números de RF con la tabla de servicios del GA-TL-02.
 \section{Relación de los endpoints con los requisitos funcionales}
+
+La Tabla~\ref{tab:trazabilidad} relaciona cada endpoint del microservicio
+Refuerzos con el requisito funcional del SGRA que atiende, según la
+asignación de responsabilidades definida en el GA-TL-02.
 
 \begin{table}[htbp]
 \centering
@@ -11,12 +14,12 @@
 \toprule
 \textbf{Método} & \textbf{Ruta} & \textbf{Operación} & \textbf{RF} \\
 \midrule
-GET   & \path|/api/v1/solicitudes|                 & \pendiente{completar} & RF?? \\
-POST  & \path|/api/v1/solicitudes|                 & \pendiente{completar} & RF?? \\
-GET   & \path|/api/v1/solicitudes/{id}|            & \pendiente{completar} & RF?? \\
-PATCH & \path|/api/v1/solicitudes/{id}|            & \pendiente{completar} & RF?? \\
-POST  & \path|/api/v1/sesiones|                    & \pendiente{completar} & RF?? \\
-PUT   & \path|/api/v1/sesiones/{id}/asistencia|    & \pendiente{completar} & RF?? \\
+GET   & \path|/api/v1/solicitudes|              & Listar las solicitudes de refuerzo con paginación & RF02 \\
+POST  & \path|/api/v1/solicitudes|              & Registrar una solicitud de refuerzo & RF01 \\
+GET   & \path|/api/v1/solicitudes/{id}|         & Consultar una solicitud por su identificador & RF02 \\
+PATCH & \path|/api/v1/solicitudes/{id}|         & Evaluar o cancelar una solicitud & RF03, RF06 \\
+POST  & \path|/api/v1/sesiones|                 & Programar una sesión de refuerzo & RF07 \\
+PUT   & \path|/api/v1/sesiones/{id}/asistencia| & Registrar la asistencia de una sesión & RF09 \\
 \bottomrule
 \end{tabularx}
 \end{table}
